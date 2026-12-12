@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>无界 · 无限创作画布</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="workspace">
+    <section class="canvas-shell" id="canvasShell" aria-label="画布工作区">
+      <main id="viewport" aria-label="无限画布"><div id="world"></div></main>
+
+      <header class="topbar">
+        <div class="identity">
+          <span class="brand-symbol" data-icon="canvas" role="img" aria-label="无界"></span>
+          <div class="board-heading">
+            <input id="boardName" aria-label="画布名称" value="我的灵感画布" title="点击重命名画布">
+            <span id="saveState" role="status">已保存到本机</span>
+          </div>
+        </div>
+        <div class="top-actions">
+          <div class="undo-actions" aria-label="编辑历史">
+            <button class="icon" id="undo" title="撤销 ⌘Z" aria-label="撤销" data-icon="undo"></button>
+            <button class="icon" id="redo" title="重做 ⇧⌘Z" aria-label="重做" data-icon="redo"></button>
+          </div>
+          <button class="glass pill export-btn" id="export" data-optic title="导出画布" aria-label="导出画布" data-icon="export"><span>导出</span></button>
+          <button class="glass pill studio-toggle" id="generateToggle" data-optic title="创作面板" aria-label="创作面板" aria-controls="generation" aria-expanded="true" data-icon="sparkles"><span>创作</span></button>
+        </div>
+      </header>
+
+      <div id="selectionBar" data-optic class="glass selection-bar hidden" role="toolbar" aria-label="对象操作">
+        <span id="selectedKind" class="selected-kind"></span>
+        <button class="context-action hidden" id="editSelected" title="编辑文字" aria-label="编辑文字" data-icon="pen"><span>编辑</span></button>
+        <input type="color" id="nodeColor" title="内容颜色" aria-label="内容颜色" value="#fff2aa">
+        <button class="context-action hidden" id="useReference" type="button" title="用作参考图" aria-label="用作参考图" data-icon="reference"><span>引用</span></button>
+        <button class="context-action" id="duplicate" title="复制内容 ⌘D" aria-label="复制内容" data-icon="copy"><span>复制</span></button>
+        <button class="context-action" id="front" title="置于顶层" aria-label="置于顶层" data-icon="front"><span>置顶</span></button>
+        <button class="context-action" id="download" title="下载素材" aria-label="下载素材" data-icon="download"><span>下载</span></button>
+        <span class="divider"></span>
+        <button class="context-action danger" id="delete" title="删除内容" aria-label="删除内容" data-icon="trash"></button>
+      </div>
+      <div id="canvasReferenceHint" class="canvas-reference-hint hidden" role="status">选择画布上的一张图片作为参考</div>
+
+      <div id="welcome" class="welcome">
+        <span class="welcome-icon" data-icon="photo"></span>
+        <button id="firstUpload" class="welcome-import" type="button">导入素材，开始创作</button>
+        <p>拖入或粘贴图片，也可以<button id="firstNote" class="quiet-link" type="button">添加便笺</button></p>
+      </div>
+
+      <div class="canvas-bottom">
+        <div class="view-controls">
+          <button class="glass pill" id="layersToggle" data-optic title="画布图层" aria-label="画布图层" aria-controls="layersPanel" aria-expanded="false" data-icon="layers"><span>图层</span></button>
+          <div class="glass zoom" data-optic aria-label="画布视图">
+            <button class="icon" id="zoomOut" title="缩小" aria-label="缩小" data-icon="minus"></button>
+            <button id="zoomValue" title="恢复 100%" aria-label="恢复 100%">100%</button>
+            <button class="icon" id="zoomIn" title="放大" aria-label="放大" data-icon="plus"></button>
+            <span class="divider"></span>
+            <button class="icon" id="fit" aria-label="适应所有内容" title="适应所有内容" data-icon="fit"></button>
+          </div>
+        </div>
+
+        <div class="glass tools" data-optic role="toolbar" aria-label="画布工具">
+          <button class="tool active" data-tool="select" title="选择 V" aria-label="选择" aria-pressed="true" data-icon="cursor"></button>
+          <button class="tool" data-tool="hand" title="移动画布 H / 空格" aria-label="移动画布" aria-pressed="false" data-icon="hand"></button>
+          <span class="divider"></span>
+          <button class="tool" id="upload" title="导入图片或视频" aria-label="导入素材" data-icon="importMedia"></button>
+          <button class="tool" id="shape" title="添加形状 S" aria-label="添加形状" data-icon="shape"></button>
+          <button class="tool" data-tool="pen" title="画笔 P" aria-label="画笔" aria-pressed="false" data-icon="pen"></button>
+          <button class="tool" id="text" title="添加文字 T" aria-label="添加文字" data-icon="text"></button>
+          <button class="tool" id="note" title="添加便笺 N" aria-label="添加便笺" data-icon="note"></button>
+        </div>
+        <div class="hint"><kbd>空格</kbd> 拖动画布</div>
+      </div>
+
+      <aside id="layersPanel" data-optic class="glass layers hidden" aria-label="画布图层">
+        <div class="panel-title">
+          <span>图层 <span id="nodeCount" class="count">0</span></span>
+          <button id="closeLayers" class="icon" aria-label="收起图层" title="收起图层" data-icon="close"></button>
+        </div>
+        <div id="layerList"></div>
+        <button class="text-btn" id="importBoard" data-icon="folder">打开画布文件</button>
+      </aside>
+    </section>
+
+    <aside id="generation" data-optic class="glass generation" aria-labelledby="studioTitle">
+      <header class="studio-header">
+        <h1 id="studioTitle">创作</h1>
+        <div class="studio-actions">
+          <span id="connection" class="status" role="status">连接中</span>
+          <button id="historyToggle" class="icon" title="定位到最新任务" aria-label="定位到最新任务" data-icon="clock" disabled></button>
+          <button id="settings" class="icon" title="API 连接设置" aria-label="API 连接设置" data-icon="settings"></button>
+          <button id="closeGeneration" class="icon" title="收起创作面板" aria-label="收起创作面板" data-icon="panel"></button>
+        </div>
+      </header>
+
+      <div id="studioFeed" class="studio-feed">
+        <div id="studioIntro" class="studio-intro">
+          <h2>今天想做什么？</h2>
+          <p>描述一幅画面，生成的图片会放入画布。</p>
+          <div class="prompt-starters" aria-label="提示词示例">
+            <button data-icon="photo" data-prompt="一座漂浮于云海之上的透明玻璃建筑，柔和晨光，极简建筑摄影，细腻折射">
+              <span>玻璃建筑<small>云海、晨光、透明材质</small></span><span class="starter-arrow" data-icon="chevron"></span>
+            </button>
+            <button data-icon="sparkles" data-prompt="一朵银色金属花，水滴与柔光，珍珠白背景，产品摄影，精致细节">
+              <span>材质实验<small>银色金属、柔光、产品摄影</small></span><span class="starter-arrow" data-icon="chevron"></span>
+            </button>
+          </div>
+        </div>
+        <div id="history" class="studio-history" aria-label="生成记录"></div>
+      </div>
+
+      <div class="composer-wrap">
+        <div id="queueStatus" class="composer-status" role="status"></div>
+        <div id="jobStatus" class="composer-status" role="status"></div>
+        <div id="retrySubmissions" class="hidden" aria-label="待核对的提交"></div>
+        <div class="glass studio-compose" id="composer" data-optic>
+          <div id="referenceList" class="reference-list hidden" aria-label="已添加的参考图"></div>
+          <textarea id="prompt" aria-label="画面描述" aria-describedby="referenceHint" placeholder="描述你想生成的画面…" rows="3"></textarea>
+          <div id="referenceTools" class="reference-tools">
+            <button type="button" class="reference-action" id="pickReference" aria-pressed="false" data-icon="reference">引用画布</button>
+            <button type="button" class="reference-action" id="addReference" data-icon="importMedia">添加图片</button>
+            <label class="batch-count">张数
+              <select id="imageCount" aria-label="生成张数">
+                <option value="1">1 张</option><option value="2">2 张</option>
+                <option value="3">3 张</option><option value="4">4 张</option>
+              </select>
+            </label>
+            <input type="file" id="referenceInput" accept="image/png,image/jpeg,image/webp" multiple hidden>
+          </div>
+          <p class="reference-hint" id="referenceHint" role="status">点输入框后可引用画布图片，也可粘贴或拖入。</p>
+          <div class="composer-tools">
+            <label class="select-chip kind-chip">
+              <span id="kindIcon" data-icon="photo"></span>
+              <select id="kindSelect" aria-label="生成类型"><option value="image">图片</option><option value="video">视频</option></select>
+            </label>
+            <label class="select-chip model-chip">
+              <select id="model" aria-label="生成模型" aria-describedby="modelHint"><option>读取模型…</option></select>
+            </label>
+            <label class="select-chip ratio-chip">
+              <select id="size" aria-label="画幅">
+                <option value="1024x1024">1:1</option><option value="1536x1024">3:2</option><option value="1024x1536">2:3</option>
+              </select>
+            </label>
+            <details class="compose-params" id="composeParams">
+              <summary class="icon" aria-label="生成参数" aria-controls="parameterSheet" title="生成参数" data-icon="sliders"></summary>
+              <div class="glass parameter-sheet" id="parameterSheet" data-optic>
+                <div class="panel-title">
+                  <span>生成参数</span>
+                  <button type="button" class="icon" id="closeParams" aria-label="关闭生成参数" data-icon="close"></button>
+                </div>
+                <p id="imageQuantity" class="muted">每张图片独立生成、分别计费。可继续提交下一条提示词。</p>
+                <div id="seedreamCapabilities" class="parameter-row hidden">
+                  <label>分辨率<select id="seedreamResolution"></select></label>
+                </div>
+                <div id="videoCapabilities" class="hidden">
+                  <div class="parameter-row">
+                    <label>清晰度<select id="resolution"></select></label>
+                    <label>时长<select id="duration"></select></label>
+                  </div>
+                  <p class="muted" id="videoPricing"></p>
+                </div>
+                <p id="modelHint" class="muted">正在读取模型目录</p>
+              </div>
+            </details>
+            <button id="generate" class="send-button" type="button" disabled title="生成并放入画布 ⌘↵" aria-label="生成并放入画布" data-icon="send"></button>
+          </div>
+        </div>
+        <div class="composer-meta"><span id="billing">生成会使用平台额度</span><span id="sendShortcut">⌘ / Ctrl + ↵ 生成</span></div>
+      </div>
+    </aside>
+  </div>
+
+  <dialog id="settingsDialog" data-optic class="glass" aria-labelledby="settingsTitle">
+    <form id="configForm">
+      <div class="panel-title"><span id="settingsTitle">连接创作平台</span><button type="button" class="icon close-dialog" aria-label="关闭" data-icon="close"></button></div>
+      <p class="muted">在 <a class="platform-link" href="https://luisclaw.cloud/media/#/my-api" target="_blank" rel="noopener noreferrer">创作台 · 我的 API</a> 创建自己的 Key，再粘贴到下方。Key 只保存在本机。</p>
+      <label class="field-label" for="apiBase">平台地址</label><input id="apiBase" value="https://luisclaw.cloud" readonly>
+      <label class="field-label" for="apiKey">GPT 图像 API Key</label>
+      <input type="password" id="apiKey" placeholder="粘贴 GPT 图像 Key" autocomplete="off">
+      <p id="defaultKeyStatus" class="muted"></p>
+      <label class="field-label" for="bananaKey">Nano Banana API Key</label>
+      <input type="password" id="bananaKey" placeholder="粘贴 Banana 生图分组的 Key" autocomplete="off">
+      <p id="bananaKeyStatus" class="muted"></p>
+      <label class="field-label" for="seedreamKey">即梦 5.5 API Key · 共同演示</label>
+      <input type="password" id="seedreamKey" placeholder="粘贴共同演示的即梦 Key" autocomplete="off">
+      <p id="seedreamKeyStatus" class="muted"></p>
+      <label class="field-label" for="concurrency">同时生成的任务数</label>
+      <select id="concurrency">
+        <option value="1">1 个</option><option value="2">2 个</option><option value="3" selected>3 个</option>
+        <option value="4">4 个</option><option value="5">5 个</option><option value="6">6 个</option>
+      </select>
+      <p class="muted">超过并发数的任务自动排队。实际并发受平台账号额度限制。</p>
+      <button class="primary" type="submit">保存并检查连接</button>
+      <p id="configStatus" role="status" class="muted"></p>
+    </form>
+  </dialog>
+
+  <dialog id="exportDialog" data-optic class="glass" aria-labelledby="exportTitle">
+    <div class="panel-title"><span id="exportTitle">导出画布</span><button type="button" class="icon close-dialog" aria-label="关闭" data-icon="close"></button></div>
+    <button id="exportJSON" class="export-option" data-icon="boardFile">画布文件 <span>JSON · 包含原素材，可重新打开</span></button>
+    <button id="exportPNG" class="export-option" data-icon="photo">画布图片 <span>PNG · 所有内容的平面快照</span></button>
+  </dialog>
+
+  <input type="file" id="fileInput" accept="image/*,video/*" multiple hidden>
+  <input type="file" id="boardInput" accept="application/json,.json" hidden>
+  <div id="toast" role="status"></div>
+  <script src="app.js"></script>
+  <script type="module" src="glass-ui.js"></script>
+</body>
+</html>

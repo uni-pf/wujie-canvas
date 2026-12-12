@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Three.js 光学材质基准</title>
+  <style>
+    body{margin:0;background:#0c1326;color:#fff;font:14px -apple-system,sans-serif}
+    canvas{display:block;width:100vw;height:100dvh}
+    header{position:fixed;top:20px;left:20px;display:grid;gap:6px;padding:12px 16px;border:1px solid #ffffff32;border-radius:12px;background:#10192cda}
+    span,a{color:#b9c6df} a{font-size:12px}
+  </style>
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
+</head>
+<body>
+  <header><strong>Three.js 透射基准</strong><span>MeshPhysicalMaterial · 实体厚度 / IOR / 环境反射</span><a href="./">返回实验室</a></header>
+  <canvas aria-label="Three.js 透射材质实验"></canvas>
+  <script type="module" src="./src/three-reference.js"></script>
+</body>
+</html>

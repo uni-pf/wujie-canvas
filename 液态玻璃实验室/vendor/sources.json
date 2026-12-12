@@ -1,0 +1,34 @@
+{
+  "three": {
+    "package": "three",
+    "version": "0.187.0",
+    "license": "MIT",
+    "tarball": "https://registry.npmjs.org/three/-/three-0.187.0.tgz",
+    "integrity": "sha512-Qiu7R+Cmh8CstZsY1uJOSWnVlfo7ZtNLV7mF8Jltk3LB3AtDu9cRZlcnRKkAk8Y4z6KKw35z7Y7Urd7jWY8etA==",
+    "commit": "7e89746a687bb88271253698fa108b1dd59825d0"
+  },
+  "smooth-min": {
+    "package": "glsl-smooth-min",
+    "version": "1.0.0",
+    "license": "MIT",
+    "tarball": "https://registry.npmjs.org/glsl-smooth-min/-/glsl-smooth-min-1.0.0.tgz",
+    "integrity": "sha512-Q5rRxy5jSrCd/PH7u8l+2FUrI5k8J0B6rrSpXg8V8rynO4JpWE7eOwRFNtDLVY9RV7OpnWUpq/3WX4bNqP1fTw==",
+    "commit": "8d3de0da55e375b2d907cfe33caf79a11fa7258e"
+  },
+  "rebound": {
+    "package": "rebound",
+    "version": "0.1.0",
+    "license": "BSD-3-Clause",
+    "tarball": "https://registry.npmjs.org/rebound/-/rebound-0.1.0.tgz",
+    "integrity": "sha512-pKCVuoHvyKPr0tWS+CTCbJcUgifaH3K0bcZlHZpUS7GdNK/m78QgndlZH6+JpvXzuTwbUKZCiHgix0sce433uw==",
+    "commit": null
+  },
+  "liquidglass": {
+    "package": "@ybouane/liquidglass",
+    "version": "1.0.3",
+    "license": "MIT",
+    "tarball": "https://registry.npmjs.org/@ybouane/liquidglass/-/liquidglass-1.0.3.tgz",
+    "integrity": "sha512-Ro/Q3vaEduvj1yUp/TVz9AYmxY+cYhnBj76eJ/Y9VQoPlRA0DWrKPQufEzrDSYzAWXL3qxiFibi5XQVW/egTnA==",
+    "commit": "2c8ff3de131fbd29e34ce389979f8d025a61c1a9"
+  }
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Liquid Glass 材质实验室</title>
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body>
+  <header class="lab-header">
+    <div class="identity"><span class="lens-mark" aria-hidden="true"></span><h1>Liquid Glass <span>材质实验室</span></h1></div>
+    <a href="three-reference.html">Three.js 透射基准 <span aria-hidden="true">↗</span></a>
+  </header>
+  <div class="lab-layout">
+    <section class="stage" id="stage" aria-label="玻璃实验画布">
+      <canvas id="glass"></canvas>
+      <div class="stage-top"><span id="experimentTitle">综合效果</span><span id="engine" role="status">正在启动</span></div>
+      <div id="startupError" class="startup-error" hidden></div>
+      <div class="stage-bottom">
+        <p id="instruction"></p>
+        <button id="play" type="button">播放演示</button>
+      </div>
+    </section>
+    <aside class="controls" aria-label="实验参数">
+      <div class="control-section">
+        <h2>实验</h2>
+        <div id="modes" class="modes" aria-label="选择实验"></div>
+      </div>
+      <div class="control-section backdrop-controls">
+        <label for="material">材质预设</label>
+        <select id="material"><option value="smoke">烟色厚玻璃</option><option value="clear">清透玻璃</option></select>
+      </div>
+      <div class="control-section backdrop-controls">
+        <label for="backdrop">测试背景</label>
+        <select id="backdrop"><option value="light-field">红绿光场</option><option value="grid">浅色印刷</option><option value="spectrum">高对比光谱</option><option value="dark">暗场网格</option></select>
+      </div>
+      <div class="control-section"><h2>材质</h2><div id="opticsControls" class="range-list"></div></div>
+      <div class="control-section"><h2>运动</h2><div id="motionControls" class="range-list"></div></div>
+      <button id="reset" class="reset" type="button">恢复默认参数</button>
+    </aside>
+  </div>
+  <script src="vendor/rebound/rebound.js"></script>
+  <script type="module" src="src/lab.js"></script>
+</body>
+</html>
